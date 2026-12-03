@@ -1,0 +1,8 @@
+body { font-family: system-ui, sans-serif; background: #f5f7fa; color: #1f2933; }
+main { max-width: 420px; margin: 3rem auto; background: #fff; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+form { display: flex; flex-direction: column; gap: 0.6rem; }
+input, button { padding: 0.6rem; font-size: 1rem; border-radius: 6px; border: 1px solid #ccd; }
+button { background: #1d5fa8; color: #fff; border: none; cursor: pointer; }
+.flash { background: #fdf1e6; border-left: 4px solid #c2610c; padding: 0.5rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.4rem; border-bottom: 1px solid #e0e0e0; }

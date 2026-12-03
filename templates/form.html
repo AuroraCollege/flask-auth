@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>{{ title }}</h1>
+    {% for message in get_flashed_messages() %}
+      <p class="flash">{{ message }}</p>
+    {% endfor %}
+    <form method="post">
+      <!-- STEP 5: add the hidden CSRF token input on the line below -->
+
+      <input name="username" placeholder="Username" required>
+      <input name="password" type="password" placeholder="Password" required>
+      <button>{{ title }}</button>
+    </form>
+    {% if title == "Log in" %}
+      <p><a href="/signup">Create an account</a></p>
+    {% else %}
+      <p><a href="/login">Already have an account? Log in</a></p>
+    {% endif %}
+  </main>
+</body>
+</html>
