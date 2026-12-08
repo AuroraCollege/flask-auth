@@ -2,6 +2,8 @@ import sqlite3
 from flask import Flask, abort, flash, redirect, render_template, request, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from functools import wraps
+
 app = Flask(__name__)
 app.secret_key = "131126"
 DB = "users.db"
@@ -20,14 +22,31 @@ with db() as con:
     role TEXT NOT NULL    
     )""")
 
+def admin_required(view):
+    @wraps(view)
+    def wrapper(*args, **kwargs):
+        if session.get("role") != "admin":
+            abort(403)
+        return view(*args, **kwargs)
+    return wrapper
+
+@app.route("/admin")
+@admin_required
+def admin():
+    with db() as con:
+        users = con.execute("SELECT username, role FROM users").fetchall()
+    return render_template("admin.html", users = users)
+
 @app.route("/signup", methods=["GET", "POST"])
 def signup():
     if request.method == "POST":
         username = request.form.get("username", "")
         password = request.form.get("password", "")
         with db() as con:
+            count = con.execute("SELECT COUNT(*) FROM users").fetchone() [0]
+            role = "admin" if count == 0 else "regular"
             con.execute("INSERT INTO users (username, password, role) VALUES (?, ?, ?)", 
-                        (username, generate_password_hash(password), "regular"))
+                        (username, generate_password_hash(password), role))
         return redirect("/login")
     return render_template("form.html", title="Sign Up")
 
